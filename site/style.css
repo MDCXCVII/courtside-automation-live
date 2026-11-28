@@ -235,3 +235,25 @@ main{padding:0!important}.court-space{border-radius:0}.court{border-radius:0!imp
 .court .player-card small{background:transparent!important;padding:0!important;border-radius:0!important;font-size:12px;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;font-weight:750;min-width:0;max-width:72px}
 .court .player-card.selected small{color:#ffe9a8}
 .court.hide-points .profile-points{display:none!important}
+.court #on-court{top:20%!important;height:65%!important;overflow:visible!important}
+.court #on-court .player-card{width:76px!important;min-width:76px!important;height:76px!important}
+.court #on-court .player-card .avatar{width:60px!important;height:60px!important}
+.court #on-court .player-card small{bottom:0!important;left:50%!important;transform:translateX(-50%)!important;max-width:76px!important;text-align:center}
+.court #bench .player-card{height:76px!important}
+.court #bench .player-card .avatar{width:58px!important;height:58px!important}
+.court #bench .player-card small{bottom:0!important;left:50%!important;transform:translateX(-50%)!important;max-width:72px!important;text-align:center}
+.court #on-court .player-card{width:84px!important;min-width:84px!important;height:84px!important}
+.court #on-court .player-card .avatar{width:60px!important;height:60px!important}
+.court #on-court .player-card small{bottom:0!important;left:50%!important;transform:translateX(-50%)!important;max-width:84px!important;text-align:center}
+.court #bench .player-card{height:84px!important}
+.court #bench .player-card .avatar{width:58px!important;height:58px!important}
+.court #bench .player-card small{bottom:0!important;left:50%!important;transform:translateX(-50%)!important;max-width:72px!important;text-align:center}
+.court #on-court .player-card{width:84px!important;min-width:84px!important;height:92px!important}
+.court #on-court .player-card .avatar{width:60px!important;height:60px!important}
+.court #on-court .player-card small{bottom:0!important;left:50%!important;transform:translateX(-50%)!important;max-width:84px!important;text-align:center}
+.court #bench .player-card{height:90px!important}
+.court #bench .player-card .avatar{width:58px!important;height:58px!important}
+.court #bench .player-card small{bottom:0!important;left:50%!important;transform:translateX(-50%)!important;max-width:72px!important;text-align:center}
+.court.bench-many>.actions{bottom:140px!important}.court #on-court .player-card{width:84px!important;min-width:84px!important;height:88px!important}.court #on-court .player-card{width:84px!important;min-width:84px!important;height:80px!important}
+.court #on-court .player-card .avatar{width:52px!important;height:52px!important}
+.court #on-court .player-card small{bottom:0!important;left:50%!important;transform:translateX(-50%)!important;max-width:84px!important;text-align:center}
