@@ -64,8 +64,6 @@ function render(){
  center.classList.toggle('free-throw-mode',centerMode==='ft');
  const tracked=trackedTeam(),opponent=opponentTeam();
  $('tracked-name').textContent=tracked.name||'Team';
- $('tracked-role').textContent=state.trackedSide==='home'?'HEIM':'GAST';
- $('opponent-role').textContent=state.trackedSide==='home'?'GAST':'HEIM';
  $('tracked-logo').src=tracked.logo||'automation.svg';
  $('opponent-logo').src=opponent.logo||'leipzig.png';
  $('tracked-logo').alt=(tracked.name||'Team')+' Logo';
