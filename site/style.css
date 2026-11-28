@@ -138,4 +138,4 @@ main{padding:0!important}.court-space{border-radius:0}.court{border-radius:0!imp
 
 #stats-dialog .recent{display:none}
 
-.fs-start{position:fixed;left:10px;top:10px;z-index:60;font-size:11px;line-height:1;padding:8px 10px;border-radius:10px;border:1px solid #5d7359;background:#17261ee8;color:#eaf4dc;box-shadow:0 3px 10px #0006;backdrop-filter:blur(4px)}.fs-start[hidden]{display:none}
+.fs-start{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:60;font-size:12px;line-height:1;padding:10px 12px;border-radius:10px;border:1px solid #5d7359;background:#17261ee8;color:#eaf4dc;box-shadow:0 3px 10px #0006;backdrop-filter:blur(4px)}.fs-start[hidden]{display:none}
