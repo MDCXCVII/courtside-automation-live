@@ -65,7 +65,15 @@ $('finish').onclick=()=>{pauseClock();state.finished=!state.finished;persist();r
 $('undo').onclick=()=>{if(undoHistory.length){restoreSnapshot(undoHistory.pop());toast('Letzte Änderung zurückgenommen');}else if(state.events.length){rewindTo(state.events.at(-1).id,false);}};
 $('new').onclick=()=>$('new-dialog').showModal();$('cancel-new').onclick=()=>$('new-dialog').close();
 $('confirm-new').onclick=()=>{pauseClock();const roster=structuredClone(state.roster),selected=state.selectedPlayer;archive.push(state);state=fresh();state.roster=roster;state.startingFive=roster.filter(p=>p.onCourt).map(p=>p.id);state.selectedPlayer=selected;centerMode='mid';$('opponent').value='';persist();render();$('new-dialog').close();toast('Neues Spiel gestartet');};
-document.addEventListener('fullscreenchange',()=>{ $('fullscreen').setAttribute('aria-label',document.fullscreenElement?'Vollbild verlassen':'Vollbild'); });
+const fsStart=$('fs-start');
+const isAppFullscreen=()=>matchMedia('(display-mode: fullscreen)').matches;
+function syncFsStart(){if(!fsStart)return;fsStart.hidden=!!document.fullscreenElement||isAppFullscreen()||!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);}
+async function startFullscreen(){const el=document.documentElement;try{if(document.fullscreenElement)await document.exitFullscreen();else if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();syncFsStart();}catch{toast('Vollbild nicht verfügbar – bitte App installieren');}}
+if(fsStart)fsStart.onclick=startFullscreen;
+syncFsStart();
+matchMedia('(display-mode: fullscreen)').addEventListener?.('change',syncFsStart);
+document.addEventListener('fullscreenchange',()=>{ $('fullscreen').setAttribute('aria-label',document.fullscreenElement?'Vollbild verlassen':'Vollbild'); syncFsStart(); });
+document.addEventListener('webkitfullscreenchange',syncFsStart);
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('Vollbild ist in dieser Ansicht nicht verfügbar');}};
 function exportText(){
  const lines=['COURTSIDE · Spielstatistik',state.opponent||'Spiel',new Date(state.started).toLocaleDateString('de-DE')];
