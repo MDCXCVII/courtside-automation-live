@@ -16,11 +16,32 @@ let undoBaseline=structuredClone(state),restoringHistory=false;
 const $=id=>document.getElementById(id);
 if(!Array.isArray(state.roster)||!state.roster.length){state.roster=[{id:'player-1',name:state.player||'Justus',number:'12',photo:'',onCourt:true}];state.selectedPlayer='player-1';for(const e of state.events)e.playerId??='player-1';}
 state.selectedPlayer??=state.roster[0].id;
-if(!state.demoSeedV1){
- const justus=state.roster.find(p=>p.number==='12'||p.name==='Justus');if(justus){justus.name='Justus';justus.number='12';justus.photo='justus.png';justus.onCourt=true;}
- const demoNames=['Leon','Finn','Emil','Lukas','Noah'];
- for(let i=0;i<5;i++){const id='demo-'+i;if(!state.roster.some(p=>p.id===id)){state.roster.push({id,name:demoNames[i],number:String(i+4),photo:'',onCourt:state.roster.filter(p=>p.onCourt).length<5,testPlayer:true});}}
- state.demoSeedV1=true;
+const REAL_ROSTER=[
+ {name:'Jonas',number:''},
+ {name:'Emanuel',number:''},
+ {name:'Nico',number:'5'},
+ {name:'Adrain',number:'7'},
+ {name:'Toni',number:'11'},
+ {name:'Adam',number:'14'},
+ {name:'Raphael',number:'8'},
+ {name:'Santi',number:'4'},
+ {name:'Gregor',number:'13'},
+ {name:'Justus',number:'12'}
+];
+if(!state.realRosterSeedV1){
+ const roster=Array.isArray(state.roster)?state.roster:[];
+ const hasDemo=roster.some(p=>p.testPlayer||/^demo-/.test(p.id));
+ if(hasDemo||roster.length<=1){
+  const justus=roster.find(p=>p.name==='Justus'||p.number==='12');
+  const justusId=justus?.id||'player-1';
+  const justusPhoto=justus?.photo||'justus.png';
+  state.roster=REAL_ROSTER.map((p,i)=>({id:p.name==='Justus'?justusId:'roster-'+p.name.toLowerCase(),name:p.name,number:p.number,photo:p.name==='Justus'?justusPhoto:'',onCourt:i<5,testPlayer:false}));
+  const selected=state.roster.find(p=>p.onCourt)||state.roster[0];
+  state.selectedPlayer=selected.id;
+  state.player=selected.name;
+  state.startingFive=state.roster.filter(p=>p.onCourt).map(p=>p.id);
+ }
+ state.realRosterSeedV1=true;
 }
 const AUTOMATION_NAME='SV Automation Leipzig 2';
 function seedTeams(){
