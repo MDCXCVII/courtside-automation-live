@@ -179,3 +179,13 @@ main{padding:0!important}.court-space{border-radius:0}.court{border-radius:0!imp
 @media(max-height:600px){.court #extras .opponent-rebound{width:34px;height:34px;right:-10px;top:-10px}.court #extras .opponent-rebound .opp-x{font-size:19px}.court #extras .opponent-rebound .opp-label{font-size:5px}}
 .court:not(.right-handed) .center-spot .center-modes button:first-child{border-radius:0 7px 7px 0}
 .court:not(.right-handed) .center-spot .center-modes button:last-child{border-radius:7px 0 0 7px}
+/* Rebound card: Assist/Steal look with a red opponent segment. */
+.court #extras .rebound-extra{display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:0!important;overflow:hidden;border:1px solid #35423c;border-radius:9px;background:#183529!important}
+.court #extras .rebound-main{flex:1 1 60%;width:auto!important;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 2px;border:0;background:transparent;color:inherit;border-radius:0;min-width:0}
+.court #extras .rebound-main:active{transform:none}
+.court #extras .opponent-rebound{position:static!important;flex:0 0 40%!important;width:40%!important;height:100%!important;padding:0!important;border:0!important;border-left:1px solid #7a4a3f!important;border-radius:0!important;background:#53382f!important;color:#ffc1a8!important;display:grid!important;place-items:center!important;box-shadow:none!important;right:auto!important;top:auto!important}
+.court #extras .opponent-rebound .opp-x{font-size:22px;line-height:1;font-weight:700;color:#ffc1a8}
+.court #extras .opponent-rebound:active{transform:scale(.96)}
+.court #extras .rebound-main .rebound-eval{font-size:9px;line-height:1;color:#d7e5c8;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:0}
+.heatmap-visible .rebound-eval{display:none}
+@media(max-height:600px){.court #extras .opponent-rebound{position:static!important;flex-basis:42%!important;width:42%!important;height:100%!important;right:auto!important;top:auto!important}.court #extras .opponent-rebound .opp-x{font-size:18px}.court #extras .rebound-main .rebound-eval{font-size:7px}}

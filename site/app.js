@@ -79,7 +79,7 @@ function render(){
  document.querySelectorAll('[data-center-mode]').forEach(b=>{const active=b.dataset.centerMode===centerMode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);});
  document.querySelectorAll('.center-spot .spot-buttons button').forEach((b,i)=>b.setAttribute('aria-label',(centerMode==='ft'?'Freiwurf':'Mitte')+' '+(i===0?'Treffer':'Fehlwurf')));
  const ft=count('ft');$('ft-count').textContent=ft.made+' / '+ft.attempts+' · '+pct(ft);
- for(const [type] of EXTRAS)$('extra-'+type).textContent=statViewEvents().filter(e=>e.type===type).length;
+ for(const [type] of EXTRAS)$('extra-'+type).textContent=statViewEvents().filter(e=>e.type===type).length;const rb=reboundMetrics();if($('rebound-eval-off'))$('rebound-eval-off').textContent='Team '+rb.off+'/'+(rb.off+rb.oppDef);if($('rebound-eval-def'))$('rebound-eval-def').textContent='Team '+rb.def+'/'+(rb.def+rb.oppOff);
  document.querySelectorAll('[data-quarter]').forEach(b=>{b.classList.toggle('active',+b.dataset.quarter===state.quarter);b.setAttribute('aria-pressed',+b.dataset.quarter===state.quarter);});
  $('legacy-rebounds').textContent=state.events.some(e=>e.type==='rebound')?'Frühere ungeteilte Rebounds: '+state.events.filter(e=>e.type==='rebound').length:'';
  const last=state.events.at(-1);$('last').textContent=last?((last.type==='opponent-score'||last.type==='opponent-rebound')?description(last):(state.roster.find(p=>p.id===last.playerId)?.name||'Spieler')+' · '+description(last)):'-';$('undo').disabled=!state.events.length&&!undoHistory.length;
@@ -96,12 +96,13 @@ for(const [type,label] of EXTRAS){
   const wrap=document.createElement('div');wrap.className='extra rebound-extra';wrap.dataset.action=type;
   const b=document.createElement('button');b.type='button';b.className='rebound-main';b.setAttribute('aria-label',label+' hinzufügen');
   const n=document.createElement('strong');n.id='extra-'+type;
-  const text=document.createElement('span');text.textContent=label;
+  const text=document.createElement('span');text.textContent='Rebound';
   const plus=document.createElement('small');plus.textContent='+';
   b.append(n,text,plus);b.onclick=()=>add(type,false,null);
+  const evalSpan=document.createElement('span');evalSpan.className='rebound-eval';evalSpan.id=type==='off-rebound'?'rebound-eval-off':'rebound-eval-def';evalSpan.textContent='Team 0/0';b.append(evalSpan);
   const sub=document.createElement('button');sub.type='button';sub.className='opponent-rebound';sub.dataset.opponentKind=type==='off-rebound'?'def':'off';
   const oppLabel=type==='off-rebound'?'Gegner holt den Defensiv-Rebound':'Gegner holt den Offensiv-Rebound';
-  sub.setAttribute('aria-label',oppLabel);sub.title=oppLabel;sub.innerHTML='<span class="opp-x" aria-hidden="true">×</span><span class="opp-label">Gegner</span>';sub.onclick=()=>addOpponentRebound(sub.dataset.opponentKind);
+  sub.setAttribute('aria-label',oppLabel);sub.title=oppLabel;sub.innerHTML='<span class="opp-x" aria-hidden="true">×</span>';sub.onclick=()=>addOpponentRebound(sub.dataset.opponentKind);
   wrap.append(b,sub);$('extras').append(wrap);
  }else{
   const b=document.createElement('button');b.className='extra';b.dataset.action=type;b.setAttribute('aria-label',label+' hinzufügen');const n=document.createElement('strong');n.id='extra-'+type;const text=document.createElement('span');text.textContent=label;const plus=document.createElement('small');plus.textContent='+';b.append(n,text,plus);b.addEventListener('click',()=>add(type,false,null));$('extras').append(b);
