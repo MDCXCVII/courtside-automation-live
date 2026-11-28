@@ -197,4 +197,13 @@ main{padding:0!important}.court-space{border-radius:0}.court{border-radius:0!imp
 .court #extras .opponent-rebound{display:grid!important;grid-template-rows:1fr 1fr;align-items:center!important;justify-items:center!important;gap:0!important}
 .court #extras .opponent-rebound .opp-x{font-size:19px}
 .court.compact-court #extras .opponent-rebound .opp-x{font-size:17px}
-@media(max-height:600px){.court #extras .opponent-rebound .opp-x{font-size:19px}}
+@media(max-height:600px){.court #extras .opponent-rebound .opp-x{font-size:19px}}.team-label #opponent-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.court #bench{width:max-content!important;max-width:none!important;overflow:visible!important}
+.court #bench.bench-many .player-card{width:45px;min-width:45px;height:62px}
+.court #bench.bench-many .avatar{width:41px;height:41px}
+.court #bench.bench-many .player-card small{font-size:8px}
+@media(max-height:600px){.court #bench.bench-many .player-card{width:42px;min-width:42px;height:52px}.court #bench.bench-many .avatar{width:38px;height:38px}}.import-row{margin-top:16px;padding-top:12px;border-top:1px solid #3f5238}
+.import-row h3{margin:0 0 6px;font-size:13px}
+.import-row .file-label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#c3cdb5}
+.import-row input[type=file]{font-size:10px}
+#settings-dialog{max-height:90dvh;overflow:auto}
