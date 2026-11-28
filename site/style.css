@@ -189,3 +189,7 @@ main{padding:0!important}.court-space{border-radius:0}.court{border-radius:0!imp
 .court #extras .rebound-main .rebound-eval{font-size:9px;line-height:1;color:#d7e5c8;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:0}
 .heatmap-visible .rebound-eval{display:none}
 @media(max-height:600px){.court #extras .opponent-rebound{position:static!important;flex-basis:42%!important;width:42%!important;height:100%!important;right:auto!important;top:auto!important}.court #extras .opponent-rebound .opp-x{font-size:18px}.court #extras .rebound-main .rebound-eval{font-size:7px}}
+.court #extras .opponent-rebound{gap:1px}
+.court #extras .opponent-rebound .opp-count{font-size:14px;line-height:1;font-weight:750;color:#ffc1a8;font-variant-numeric:tabular-nums}
+.court #extras .opponent-rebound .opp-x{font-size:18px;line-height:1;font-weight:700;color:#ffc1a8}
+@media(max-height:600px){.court #extras .opponent-rebound .opp-count{font-size:12px}.court #extras .opponent-rebound .opp-x{font-size:15px}}
