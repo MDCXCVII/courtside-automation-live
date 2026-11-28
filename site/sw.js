@@ -1,4 +1,4 @@
-const CACHE='courtside-cache-v14';
+const CACHE='courtside-cache-v15';
 const BASE=new URL('.',self.registration.scope).pathname;
 const FILES=['','index.html','style.css','metrics.js','app.js','roster.js','arena.js','interaction.js','automation.svg','leipzig.png','wurzen.png','justus.png','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'].map(file=>BASE+file);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));

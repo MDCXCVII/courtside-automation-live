@@ -207,3 +207,15 @@ main{padding:0!important}.court-space{border-radius:0}.court{border-radius:0!imp
 .import-row .file-label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#c3cdb5}
 .import-row input[type=file]{font-size:10px}
 #settings-dialog{max-height:90dvh;overflow:auto}
+.danger{background:#3a241f!important;color:#ffb4a2!important;border-color:#8d4b3f!important}
+.time-display{display:flex;flex-direction:column;gap:5px;margin:12px 0;font-size:12px;color:#c3cdb5}
+.time-display select{padding:8px;border-radius:8px;background:#152118;color:#eaf4dc;border:1px solid #42573d}
+.court.hide-times .profile-minutes{display:none!important}
+.court:not(.show-all-times) .player-card:not(.selected) .profile-minutes{display:none!important}
+.court .profile-minutes{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;color:#f4f1dd;font-weight:750;text-shadow:0 1px 2px #000,0 0 4px #000;font-size:9px;border-radius:0}
+.court #bench .player-card{width:62px;min-width:62px;height:68px}
+.court #bench .avatar{width:58px;height:58px}
+.court #bench.bench-many .player-card{width:62px;min-width:62px;height:68px}
+.court #bench.bench-many .avatar{width:58px;height:58px}
+.court.bench-many>.actions{left:50%!important;right:auto!important;bottom:125px!important;transform:translateX(-50%)!important}
+@media(max-height:600px){.court #bench .player-card{width:62px;min-width:62px;height:68px}.court #bench .avatar{width:58px;height:58px}.court.bench-many>.actions{bottom:125px!important}}

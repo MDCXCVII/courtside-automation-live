@@ -43,6 +43,11 @@ if(!state.realRosterSeedV1){
  }
  state.realRosterSeedV1=true;
 }
+if(!state.cleanupA20261128){
+ const idx=state.roster.findIndex(p=>p.name==='A'&&p.number==='7'&&!state.events.some(e=>e.playerId===p.id));
+ if(idx>=0){const removed=state.roster.splice(idx,1)[0];if(state.selectedPlayer===removed.id)state.selectedPlayer=state.roster[0]?.id||'';if(Array.isArray(state.startingFive))state.startingFive=state.startingFive.filter(id=>id!==removed.id);}
+ state.cleanupA20261128=true;
+}
 const AUTOMATION_NAME='SV Automation Leipzig 2';
 function seedTeams(){
  const opp=(state.opponent||'').trim();
@@ -182,6 +187,7 @@ function changeCounter(delta){if(!canRecordAction())return;if(state.finished){to
 $('counter-plus').onclick=()=>changeCounter(1);$('counter-minus').onclick=()=>changeCounter(-1);$('counter-close').onclick=()=>$('counter-dialog').close();
 
 let clockSettings={period:10,ot:5};try{clockSettings={...clockSettings,...JSON.parse(localStorage.getItem('courtside-clock-settings')||'{}')};}catch{}
+let timeDisplay='active';try{timeDisplay=localStorage.getItem('courtside-time-display')||'active';}catch{}
 function settlePlayingTime(){const c=currentClock(),remaining=clockRemaining(c),anchor=state.timeAnchor;state.playingTime??={};if(anchor&&anchor.quarter===state.quarter){const elapsed=Math.max(0,anchor.remaining-remaining);for(const id of anchor.players)state.playingTime[id]=(state.playingTime[id]||0)+elapsed;if(elapsed>0){state.lineupTime??={};const key=lineupKey(anchor.players);state.lineupTime[key]=(state.lineupTime[key]||0)+elapsed;state.timeSlices??=[];state.timeSlices.push({quarter:state.quarter,from:anchor.remaining,to:remaining,players:[...anchor.players],eventCount:state.events.length});}}c.remaining=remaining;state.timeAnchor=c.running?{quarter:state.quarter,remaining,players:state.roster.filter(p=>p.onCourt).map(p=>p.id)}:null;}
 function playerMinutes(id){const anchor=state.timeAnchor;let ms=state.playingTime?.[id]||0;if(anchor&&anchor.quarter===state.quarter&&anchor.players.includes(id))ms+=Math.max(0,anchor.remaining-clockRemaining());return ms;}
 function formatMinutes(ms){const seconds=Math.floor(ms/1000);return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
@@ -198,6 +204,7 @@ $('settings-button').onclick=()=>{$('period-minutes').value=clockSettings.period
 $('close-settings').onclick=()=>$('settings-dialog').close();
 $('clock-settings').onsubmit=e=>{e.preventDefault();pauseClock();const oldDuration=(state.quarter===5?clockSettings.ot:clockSettings.period)*60000;const c=currentClock();clockSettings={period:Number($('period-minutes').value),ot:Number($('ot-minutes').value)};localStorage.setItem('courtside-clock-settings',JSON.stringify(clockSettings));const newDuration=(state.quarter===5?clockSettings.ot:clockSettings.period)*60000;if(!c.expired)c.remaining=Math.max(0,newDuration-(oldDuration-c.remaining));persist();renderClock();$('settings-dialog').close();};
 $('reset-clock').onclick=()=>{if(currentClock().expired){toast('Ein abgelaufenes Viertel bleibt abgeschlossen');return;}pauseClock();currentClock().remaining=(state.quarter===5?clockSettings.ot:clockSettings.period)*60000;persist();renderClock();$('settings-dialog').close();};
+const timeBlock=document.createElement('label');timeBlock.className='time-display';timeBlock.innerHTML='<span>Spielzeiten auf den Spielerkarten</span><select id="time-display"><option value="off">Aus</option><option value="active">Nur aktiver Spieler</option><option value="all">Alle</option></select>';$('settings-dialog').insertBefore(timeBlock,$('close-settings'));$('time-display').value=timeDisplay;$('time-display').onchange=()=>{timeDisplay=$('time-display').value;localStorage.setItem('courtside-time-display',timeDisplay);render();};
 const importWrap=document.createElement('div');importWrap.className='import-row';importWrap.innerHTML='<h3>Spielstand importieren</h3><p class="dialog-note">Ersetzt aktuellen Spielstand und Archiv durch eine Courtside-JSON-Datei.</p><label class="file-label">Courtside-Export auswählen<input id="import-game-file" type="file" accept=".json,application/json"></label>';$('settings-dialog').insertBefore(importWrap,$('close-settings'));
 $('import-game-file').onchange=async()=>{const file=$('import-game-file').files[0];if(!file)return;try{const data=JSON.parse(await file.text());const current=data.current&&Array.isArray(data.current.events)&&Array.isArray(data.current.roster)?data.current:(Array.isArray(data.events)&&Array.isArray(data.roster)?data:null);if(!current)throw new Error('Kein gültiger Courtside-Export');if(!confirm('Aktuellen Spielstand und Archiv durch "'+file.name+'" ersetzen?'))return;localStorage.setItem(KEY,JSON.stringify({current,archive:Array.isArray(data.archive)?data.archive:[],undoHistory:[]}));location.reload();}catch(error){toast('Import fehlgeschlagen: '+error.message);}finally{$('import-game-file').value='';}};
 setInterval(()=>{renderClock();document.querySelectorAll('[data-minutes-player]').forEach(n=>n.textContent=formatMinutes(playerMinutes(n.dataset.minutesPlayer)));},200);
